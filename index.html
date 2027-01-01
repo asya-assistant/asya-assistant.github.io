@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ася — личный ИИ-ассистент в Telegram</title>
+  <meta name="description" content="Ася — личный ИИ-ассистент в Telegram: траты и отчёты, напоминания, заметки, журналы, фото и голосовые. Закрытый тест, доступ по заявке.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffdcc6">
+
+  <!-- og:image должен быть абсолютным, чтобы превью ссылки забирало картинку. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Ася">
+  <meta property="og:title" content="Ася — личный ИИ-ассистент в Telegram">
+  <meta property="og:description" content="Ася — личный ИИ-ассистент в Telegram: траты и отчёты, напоминания, заметки, журналы, фото и голосовые. Закрытый тест, доступ по заявке.">
+  <meta property="og:image" content="https://asya-assistant.github.io/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ася — личный ИИ-ассистент в Telegram. Что умеет Ася: траты и отчёты, напоминания и задачи, заметки и журналы, фото и голосовые.">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/asya-icon.png">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- v — первые 8 символов sha256 файла; менять при правке styles.css и app.js. -->
+  <link rel="stylesheet" href="styles.css?v=7a292292">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <span class="header-badge">Закрытый тест</span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <img class="hero__icon" src="assets/asya-icon.png" alt="" width="96" height="96">
+        <h1 class="hero__title" id="hero-title">Ася — личный <span class="nowrap">ИИ-ассистент</span></h1>
+        <h2 class="hero__abilities-title" id="abilities-title">Что умеет Ася</h2>
+
+        <ul class="abilities" aria-labelledby="abilities-title">
+          <li class="ability ability--peach">
+            <span class="ability__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <rect x="3.5" y="6" width="17" height="13" rx="3"/>
+                <path d="M3.5 10h17"/>
+                <path d="M15.5 13h5v3h-5a1.5 1.5 0 0 1 0-3Z"/>
+              </svg>
+            </span>
+            <span class="ability__label">Траты и отчёты</span>
+          </li>
+          <li class="ability ability--pink">
+            <span class="ability__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M18 9.5a6 6 0 0 0-12 0c0 6.2-2.3 6.4-2.3 8h16.6c0-1.6-2.3-1.8-2.3-8Z"/>
+                <path d="M9.7 20a2.6 2.6 0 0 0 4.6 0"/>
+              </svg>
+            </span>
+            <span class="ability__label">Напоминания и задачи</span>
+          </li>
+          <li class="ability ability--yellow">
+            <span class="ability__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M7 4.5h9.5A2.5 2.5 0 0 1 19 7v10a2.5 2.5 0 0 1-2.5 2.5H7A1.5 1.5 0 0 1 5.5 18V6A1.5 1.5 0 0 1 7 4.5Z"/>
+                <path d="M5.5 8.5H19M9.5 8.5v11M12.5 12h3.5M12.5 15.5h2.5"/>
+              </svg>
+            </span>
+            <span class="ability__label">Заметки и журналы</span>
+          </li>
+          <li class="ability ability--mint">
+            <span class="ability__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4.5 8.5h2.7l1.5-2.2h6.6l1.5 2.2h2.7A1.5 1.5 0 0 1 21 10v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V10a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                <circle cx="12" cy="14" r="3.2"/>
+              </svg>
+            </span>
+            <span class="ability__label">Фото и голосовые</span>
+          </li>
+        </ul>
+
+        <div class="hero__cta">
+          <a class="button button--primary" href="https://t.me/artemlatotin">
+            <span>Написать в Telegram</span>
+            <svg class="button__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="hero__note">Доступ по заявке.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="examples" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <header class="section-head examples__head">
+          <div class="examples__intro">
+            <p class="section-kicker">Примеры</p>
+            <h2 class="section-title" id="examples-title">О чём с ней можно поговорить</h2>
+          </div>
+          <div class="carousel-arrows carousel-arrows--head" role="group" aria-label="Листание примеров">
+            <button type="button" class="carousel-arrow carousel-arrow--prev" aria-controls="examples-rail" aria-label="Предыдущий пример">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow carousel-arrow--next" aria-controls="examples-rail" aria-label="Следующий пример">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </header>
+        <p class="visually-hidden" id="examples-help">Примеры можно листать влево и вправо.</p>
+      </div>
+
+      <div class="examples__stage">
+        <!-- Запасной вариант без JS: при загрузке app.js пересобирает ленту из cards.json и placeholders.json. -->
+        <section class="examples__rail" id="examples-rail" aria-label="Примеры диалогов" aria-describedby="examples-help" tabindex="0">
+          <article class="example" aria-labelledby="example-receipt-photo-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">01</span>
+              <h3 class="example__title" id="example-receipt-photo-title">Распознаёт чеки по фото</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Распознаёт чеки по фото">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <img class="msg__photo" src="assets/receipt-photo.jpg" alt="Фото чека из пиццерии" width="720" height="956" loading="lazy" decoding="async">
+                  <p>Запиши траты</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Это чек из пиццерии «Доминоспицца» от 23 декабря на 41,81 BYN — категория «кафе». Запись появится, когда нажмёшь кнопку под сообщением.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Черновик из фото: расход 41,81 BYN, кафе, 23 декабря. Пиццерия «Доминоспицца», Минск — чек № 64848.
+
+  Записать в бюджет?</p>
+                  <div class="chat-buttons" role="group" aria-label="Кнопки в сообщении"><span class="chat-button">✅ Записать</span><span class="chat-button">❌ Отмена</span></div>
+                </div>
+                <p class="dialog__action">Вы нажимаете «✅ Записать»</p>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>✅ Записала: расход 41,81 BYN, кафе, за 23 декабря.
+  За 23 декабря: -41,81 BYN.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-weekly-digest-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">02</span>
+              <h3 class="example__title" id="example-weekly-digest-title">Ася сама пришлёт сводку</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Ася сама пришлёт сводку">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Каждую пятницу в 19:00 присылай сводку по ремонту за последние 7 дней: что сделано, сколько потрачено и что дальше.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Задача «Сводка по ремонту»
+  Первый запуск: 25 декабря 19:00
+  Повтор: каждую неделю
+
+  Напиши, если нужно поправить название, инструкцию или время, или нажми «Не создавать».</p>
+                  <div class="chat-buttons" role="group" aria-label="Кнопки в сообщении"><span class="chat-button">✅ Создать</span><span class="chat-button">❌ Не создавать</span></div>
+                </div>
+                <p class="dialog__action">Вы нажимаете «✅ Создать»</p>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Готово: задача «Сводка по ремонту» создана. Первый запуск: 25 декабря 19:00; повтор: каждую неделю.</p>
+                </div>
+                <p class="dialog__time"><span>25.12.2026, 19:00</span></p>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>📋 Сводка по ремонту
+
+  Ремонт за 19–25 декабря:
+
+  • 19 декабря — ванная: сняли старую плитку (работа), 120 BYN
+  • 20 декабря — ванная: гидроизоляция (работа), 180 BYN
+  • 21 декабря — кухня: заменили проводку (работа), 250 BYN
+  • 22 декабря — ванная: купили плитку и клей (материалы), 400 BYN
+
+  Всего за 7 дней: 950 BYN (4 записи). С 23 по 25 декабря записей нет.
+  Что дальше: в ванной — уложить плитку, на кухне — штукатурка.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-voice-food-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">03</span>
+              <h3 class="example__title" id="example-voice-food-title">Распознаёт голосовые</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Распознаёт голосовые">
+                <div class="voice-message">
+                  <div class="msg msg--user msg--voice">
+                    <span class="visually-hidden">Вы:</span>
+                    <img class="msg__voice" src="assets/voice.png" alt="Голосовое сообщение" width="429" height="77" loading="lazy" decoding="async">
+                  </div>
+                  <p class="msg__transcript"><span class="msg__transcript-label">Расшифровка</span>Запиши обед гречка с курицей четыреста пятьдесят килокалорий.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Записала обед 24 декабря: гречка с курицей, 450 ккал (оценка по типовой порции). Итог за день пока 450 ккал.</p>
+                </div>
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Сколько калорий за последние 7 дней?</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>За 18–24 декабря всего 11 700 ккал, в среднем ~1670 ккал в день.
+
+  • 18 декабря — 1800 ккал
+  • 19 декабря — 1950 ккал
+  • 20 декабря — 1750 ккал
+  • 21 декабря — 2000 ккал
+  • 22 декабря — 1850 ккал
+  • 23 декабря — 1900 ккал
+  • 24 декабря — 450 ккал (пока только обед)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-sleep-chart-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">04</span>
+              <h3 class="example__title" id="example-sleep-chart-title">График сна</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: График сна">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Построй график моего сна за последние 14 дней.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Вот график сна за 11–24 декабря: сверху часы за ночь, снизу оценка качества, пунктиром средние.
+
+  Среднее 7,4 ч за ночь и качество 3,6 из 5. Самые короткие ночи — 19 декабря (5,7 ч, качество 2) и 12 декабря (6,2 ч, качество 2).</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <img class="msg__photo msg__photo--wide" src="assets/sleep-chart.png" alt="График сна за 11–24 декабря: часы сна и качество" width="720" height="520" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-sleep-journal-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">05</span>
+              <h3 class="example__title" id="example-sleep-journal-title">Дневник сна</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Дневник сна">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Заведи дневник сна: дата, лёг, встал, часы сна, качество 1–5.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Предлагаю завести журнал «Сон» — когда лёг и встал, сколько спал и как оцениваю качество сна.
+
+  Поля:
+  • Дата (обязательное)
+  • Лёг
+  • Встал
+  • Часов сна
+  • Качество
+
+  День записи определяется полем «Дата».
+
+  Как буду вести:
+  • Одна запись — одна ночь, дата — день, когда лёг.
+  • Часы сна считаю по «лёг» и «встал», если сам не назвал.
+  • Качество ставлю только со слов, сам не оцениваю.
+  • Если не хватает даты или времени — спрошу одним вопросом.
+
+  Напиши, если нужно поправить поля и правила.</p>
+                  <div class="chat-buttons" role="group" aria-label="Кнопки в сообщении"><span class="chat-button">✅ Создать</span></div>
+                </div>
+                <p class="dialog__action">Вы нажимаете «✅ Создать»</p>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Готово: журнал «Сон».
+  Обязательное поле — Дата.
+  Записи привязаны к полю «Дата».</p>
+                </div>
+                <p class="dialog__time"><span>25.12.2026</span></p>
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Запиши сон 25.12: лёг 23:50, встал 07:10, часов сна 7,3, качество 4.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Записала сон за 25 декабря: лёг 23:50, встал 07:10, 7,3 ч, качество 4.</p>
+                </div>
+                <p class="dialog__time"><span>позже</span></p>
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Сколько в среднем я сплю за последние 7 дней?</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>За 19–25 декабря в среднем 7,3 ч сна за ночь — всего 51,2 ч за 7 ночей.
+
+  По дням:
+  • 19 декабря — 5,7 ч
+  • 20 декабря — 7,8 ч
+  • 21 декабря — 7,5 ч
+  • 22 декабря — 6,9 ч
+  • 23 декабря — 8,3 ч
+  • 24 декабря — 7,7 ч
+  • 25 декабря — 7,3 ч</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-notes-memory-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">06</span>
+              <h3 class="example__title" id="example-notes-memory-title">Ася помнит важное</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Ася помнит важное">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Запомни: гарантия на пылесос — до 12 марта 2027.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Запомнила: гарантия на пылесос — до 12 марта 2027.</p>
+                </div>
+                <p class="dialog__time"><span>позже</span></p>
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Когда заканчивается гарантия на пылесос?</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Гарантия на пылесос заканчивается 12 марта 2027.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-reminder-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">07</span>
+              <h3 class="example__title" id="example-reminder-title">Напомнит вовремя</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Напомнит вовремя">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Напомни завтра в 9:00 забрать посылку.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Напомню завтра, 26 декабря, в 9:00 — забрать посылку.</p>
+                </div>
+                <p class="dialog__time"><span>26.12.2026, 9:00</span></p>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>⏰ Забрать посылку</p>
+                  <div class="chat-buttons" role="group" aria-label="Кнопки в сообщении"><span class="chat-button">✅ Сделано</span><span class="chat-button">⏰ +1 ч</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="example" aria-labelledby="example-temp-schedule-title">
+            <header class="example__head">
+              <span class="example__num" aria-hidden="true">08</span>
+              <h3 class="example__title" id="example-temp-schedule-title">Расписание из фото</h3>
+            </header>
+            <div class="example__card">
+              <div class="dialog" role="group" aria-label="Пример диалога: Расписание из фото">
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <div class="attachment"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"></rect><circle cx="8.5" cy="10" r="1.5" fill="currentColor"></circle><path d="m5.5 17 4.2-4.2 3.1 3.1 2.2-2.2 3.5 3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Фото расписания</span></div>
+                  <p>Вот расписание кружков, перенеси в журнал.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Разобрала расписание: 5 занятий в неделю. Записать в журнал «Расписание»?</p>
+                </div>
+                <div class="msg msg--user">
+                  <span class="visually-hidden">Вы:</span>
+                  <p>Да.</p>
+                </div>
+                <div class="msg msg--asya">
+                  <span class="visually-hidden">Ася:</span>
+                  <p>Записала 5 занятий. Теперь могу показать расписание на неделю.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+        <div class="carousel-arrows carousel-arrows--side" role="group" aria-label="Листание примеров">
+          <button type="button" class="carousel-arrow carousel-arrow--prev" aria-controls="examples-rail" aria-label="Предыдущий пример">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="carousel-arrow carousel-arrow--next" aria-controls="examples-rail" aria-label="Следующий пример">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container">
+        <div class="carousel-dots" role="group" aria-label="Навигация по примерам">
+          <button type="button" class="carousel-dot is-active" aria-controls="examples-rail" aria-label="Пример 1: Распознаёт чеки по фото" aria-current="true"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 2: Ася сама пришлёт сводку"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 3: Распознаёт голосовые"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 4: График сна"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 5: Дневник сна"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 6: Ася помнит важное"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 7: Напомнит вовремя"></button>
+          <button type="button" class="carousel-dot" aria-controls="examples-rail" aria-label="Пример 8: Расписание из фото"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="container start__grid">
+        <div class="start__intro">
+          <p class="eyebrow">Доступ по заявке</p>
+          <h2 class="section-title" id="start-title">Как начать</h2>
+          <p class="start__lead">Нажмите «Написать в Telegram» и отправьте заявку. Доступ выдаётся вручную, поэтому подключение не мгновенное.</p>
+        </div>
+        <div class="start__steps">
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">01</span>
+              <div>
+                <h3>Напишите в Telegram</h3>
+                <p>Нажмите кнопку — откроется чат.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">02</span>
+              <div>
+                <h3>Дождитесь подключения</h3>
+                <p>Это закрытый тест: возможны паузы и сбои.</p>
+              </div>
+            </li>
+          </ol>
+          <a class="button button--light" href="https://t.me/artemlatotin">
+            <span>Написать в Telegram</span>
+            <svg class="button__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="limits" id="limits" aria-labelledby="limits-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">Без мелкого шрифта</p>
+          <h2 class="section-title" id="limits-title">Честные границы</h2>
+          <p class="section-lead">Коротко о том, чего Ася не умеет и что важно помнить.</p>
+        </header>
+        <ol class="limits__grid">
+          <li class="limit">
+            <span class="limit__num" aria-hidden="true">01</span>
+            <div>
+              <h3>Может ошибаться</h3>
+              <p>Она может перепутать сумму, дату или смысл сообщения, неверно разобрать чек или голосовое — особенно числа. Важное лучше проверять и при необходимости поправлять: «это не так».</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num" aria-hidden="true">02</span>
+            <div>
+              <h3>Знает только то, что вы ей дали</h3>
+              <p>У неё нет доступа к вашим банковским счетам, календарю, почте и другим мессенджерам. Она не видит ваши траты сама по себе и не может оплатить, заказать, позвонить или написать кому-то другому.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num" aria-hidden="true">03</span>
+            <div>
+              <h3>Помнит не всё</h3>
+              <p>Старые сообщения в диалоге могут забываться. Записи в тратах, напоминаниях, заметках и журналах сохраняются и после <code>/new</code>.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num" aria-hidden="true">04</span>
+            <div>
+              <h3>Не следит сама</h3>
+              <p>Напоминания и задачи по расписанию приходят, только если вы их попросили. Уведомления Telegram должны быть включены.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num" aria-hidden="true">05</span>
+            <div>
+              <h3>Не заменяет специалиста</h3>
+              <p>Она не заменяет врача, юриста или бухгалтера. Дневник питания — это наблюдения, а не медицинские советы и не диагноз; расчёты по бюджету — арифметика по вашим записям, а не финансовая рекомендация.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num" aria-hidden="true">06</span>
+            <div>
+              <h3>Закрытый тест</h3>
+              <p>Доступ выдаётся по заявке и может быть приостановлен. Возможны сбои и паузы, скорость и доступность не гарантируются.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <header class="section-head faq__head">
+          <p class="section-kicker">Коротко</p>
+          <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+          <p class="section-lead">То, что чаще всего спрашивают до начала.</p>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary>
+              <span>Как получить доступ?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Нажмите «Написать в Telegram» и отправьте заявку. Доступ выдаётся по заявке; это закрытый тест, поэтому подключение не мгновенное.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span>Что Ася знает обо мне?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Только то, что вы ей написали или прислали. У неё нет доступа к вашим банковским счетам, календарю, почте и другим мессенджерам.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span>Можно ли выгрузить или удалить данные?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Да. Для этого есть команды <code>/export</code> и <code>/delete</code>. У каждого аккаунта свои данные. Сама страница не собирает данные: на ней нет форм, cookie, счётчиков и аналитики.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span>Ася может ошибаться?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Да. Она может перепутать сумму, дату или смысл сообщения, неверно разобрать чек или голосовое — особенно числа. Важное лучше проверять и при необходимости поправлять: «это не так».</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>
+              <span>Что с голосовыми, фото и рисунками?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Голосовые — до 2 минут; числа и имена могут распознаваться неверно. Фото чека попадает в траты только после вашего подтверждения. Рисунки — это графики и схемы, а не фотореалистичные картинки.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__row">
+        <span class="footer__brand">
+          <img class="brand__icon" src="assets/asya-icon.png" alt="" width="40" height="40">
+          <span>Ася</span>
+        </span>
+        <nav class="footer__nav" aria-label="Документы и связь">
+          <a class="footer__link" href="terms/">Условия использования</a>
+          <a class="footer__link" href="privacy/">Политика приватности</a>
+          <a class="footer__link" href="https://t.me/artemlatotin">Написать в Telegram</a>
+        </nav>
+      </div>
+      <p class="footer__text">Личный ИИ-ассистент в Telegram. Закрытый тест, доступ по заявке.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=dd20f198" defer></script>
+</body>
+</html>

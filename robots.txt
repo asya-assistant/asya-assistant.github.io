@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Индексация запрещена через meta robots noindex и X-Robots-Tag: noindex.
